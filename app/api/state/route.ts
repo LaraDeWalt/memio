@@ -1,6 +1,6 @@
 import {context,json,failure} from '../../../lib/api';
-import {emptyData,validateData,ValidationError} from '../../../lib/model.mjs';
-export async function GET(req:Request){try{const {owner,db}=context(req);const row=await db.prepare('SELECT revision,data,updated_at FROM workspaces WHERE owner_id=?').bind(owner).first<{revision:number,data:string,updated_at:string}>();const inventory=await db.prepare('SELECT id,mime,size FROM media WHERE owner_id=? ORDER BY created_at').bind(owner).all();return json({revision:row?.revision||0,data:row?JSON.parse(row.data):emptyData(),media:inventory.results,updatedAt:row?.updated_at||null});}catch(e){return failure(e)}}
+import {emptyData,validateData,ValidationError,upgradeLifeStatuses} from '../../../lib/model.mjs';
+export async function GET(req:Request){try{const {owner,db}=context(req);const row=await db.prepare('SELECT revision,data,updated_at FROM workspaces WHERE owner_id=?').bind(owner).first<{revision:number,data:string,updated_at:string}>();const inventory=await db.prepare('SELECT id,mime,size FROM media WHERE owner_id=? ORDER BY created_at').bind(owner).all();return json({revision:row?.revision||0,data:row?upgradeLifeStatuses(JSON.parse(row.data)):emptyData(),media:inventory.results,updatedAt:row?.updated_at||null});}catch(e){return failure(e)}}
 export async function PUT(req:Request){try{
  const {owner,db}=context(req);if(!req.headers.get('Content-Type')?.startsWith('application/json'))return json({error:'Käytä JSON-muotoa.'},415);
  // Bound request reads even when Content-Length is missing or forged.

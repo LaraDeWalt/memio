@@ -7,7 +7,7 @@ Memio is being developed into an international history and genealogy social appl
 ## What works today
 
 - Sign in with ChatGPT and access the same account data on different devices.
-- Create, edit and remove people in a private family tree. Each person has **one full-name field**, **birth-date text**, **free-text death information**, and relationships to parents, children, siblings and spouses.
+- Create, edit and remove people in a private family tree. Each person has **one full-name field**, **birth-date text**, **life status (alive, deceased or unknown)**, optional **free-text death information**, and relationships to parents, children, siblings and spouses.
 - Navigate one family at a time, search by name, return to previously viewed people and expand large families, including families with 14 or more children.
 - Paste, drop or upload a profile screenshot while entering its information manually. The screenshot stays in the browser and is not retained with the person.
 - Upload photos and videos to durable storage, write captions and hashtags, and browse one mixed feed vertically or horizontally. The same posts appear in the profile's three-column gallery.
@@ -16,6 +16,8 @@ Memio is being developed into an international history and genealogy social appl
 - Reject stale writes instead of silently overwriting changes saved from another device.
 
 **Current scope:** the deployed pilot is owner-private. Posts, comments, votes and genealogy records are usable by the owner across devices; they are not yet a multi-user social network. There are no fabricated users, AI answers or imported example families in the real data store. There is no offline editing.
+
+Existing records and backups are upgraded compatibly: a legacy death-field value `Elossa` becomes alive, an empty field remains unknown, and existing death dates/text remain deceased. No manual re-entry is needed.
 
 ## Product direction
 

@@ -6,7 +6,7 @@ This representation keeps person-and-relationship imports atomic. It is suitable
 
 ## Genealogy
 
-Persons contain `id`, `fullName`, `birthDate`, `deathDate`. Date fields are strings so partial and uncertain dates remain representable. Missing death information is unknown, not proof someone is alive. No sex, location or source-profile administrator fields are stored.
+Persons contain `id`, `fullName`, `birthDate`, `deathDate` and `lifeStatus` (`alive`, `deceased` or `unknown`). Date fields are strings so partial and uncertain dates remain representable. The life status is selected separately; deceased people may have no known death date. Existing snapshots/backups without `lifeStatus` are upgraded on read and save: an exact, case-insensitive, trimmed `Elossa` is alive and removed from the death-date field; other non-empty death texts remain deceased, and an empty death field means unknown. Reads do not rewrite stored data or bump its revision. Saves persist the normalized records with the normal concurrency check. The server rejects contradictory explicit status and death text. No sex, location or source-profile administrator fields are stored.
 
 A `parent` edge means `from` is the child and `to` is the parent. Spouse and sibling edges are symmetric. Children are derived by reversing parent edges; siblings can also be found by a shared parent. The server rejects missing targets, duplicate edges, self-links and ancestry cycles.
 
